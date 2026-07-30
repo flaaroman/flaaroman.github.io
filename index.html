@@ -1,11 +1,626 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
-<title>Title of the document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fla — AI Engineer · Computer Vision · Sign Language Tech</title>
+<meta name="description" content="Portfolio di Fla: AI, computer vision, motion capture e traduzione automatica in Lingua dei Segni Italiana su avatar MetaHuman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10131c;
+    --panel:#171b28;
+    --panel-2:#1d2233;
+    --line:#2a3044;
+    --text:#edeff5;
+    --muted:#8d95ac;
+    --teal:#3ed6b5;
+    --rose:#ff6f8e;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.12;
+    z-index:0;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 4px rgba(62,214,181,0.15);
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* NAV */
+  header{
+    position:sticky; top:0;
+    backdrop-filter:blur(10px);
+    background:rgba(16,19,28,0.85);
+    border-bottom:1px solid var(--line);
+    z-index:10;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.2rem;
+  }
+  .logo span{color:var(--teal);}
+  .nav-links{
+    display:flex;
+    gap:32px;
+    list-style:none;
+    margin:0; padding:0;
+    font-size:0.92rem;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    transition:color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--text);}
+
+  /* HERO */
+  .hero{
+    padding:96px 0 80px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.2vw, 3.6rem);
+    line-height:1.08;
+    margin:20px 0 24px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--rose);
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    color:var(--muted);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    border-radius:999px;
+    font-size:0.95rem;
+    font-weight:500;
+    text-decoration:none;
+    transition:transform 0.15s, background 0.2s, border-color 0.2s;
+  }
+  .btn-primary{
+    background:var(--teal);
+    color:#0a1512;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{border-color:var(--teal); transform:translateY(-2px);}
+  .btn:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  /* RIG SIGNATURE SVG */
+  .rig-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .rig-caption{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    fill:var(--muted);
+    letter-spacing:0.06em;
+  }
+  .rig-line{
+    stroke-dasharray:220;
+    stroke-dashoffset:220;
+    animation:draw 1.4s ease forwards;
+  }
+  .rig-joint{
+    opacity:0;
+    animation:pop 0.4s ease forwards;
+  }
+  .rig-joint.teal{fill:var(--teal);}
+  .rig-joint.rose{fill:var(--rose);}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pop{to{opacity:1;}}
+  .pulse{
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.4;}
+  }
+
+  /* PIPELINE */
+  .pipeline{
+    padding:64px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .pipeline h2{font-size:1.7rem; margin-bottom:8px;}
+  .pipeline .sub{color:var(--muted); margin-bottom:40px; max-width:60ch;}
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    position:relative;
+  }
+  .step{
+    padding:0 20px 0 0;
+    position:relative;
+  }
+  .step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:14px; right:0;
+    width:20px; height:1px;
+    background:var(--line);
+  }
+  .step .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--teal);
+    letter-spacing:0.08em;
+  }
+  .step h3{
+    font-size:1.05rem;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    margin:10px 0 8px;
+  }
+  .step p{
+    color:var(--muted);
+    font-size:0.9rem;
+    margin:0;
+  }
+
+  /* PROJECTS */
+  .projects{padding:80px 0;}
+  .section-head{margin-bottom:44px;}
+  .section-head h2{font-size:1.9rem;}
+  .section-head .eyebrow{margin-bottom:14px;}
+
+  .project-flagship{
+    background:linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:40px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    margin-bottom:28px;
+  }
+  .project-flagship h3{font-size:1.5rem; margin-bottom:12px;}
+  .project-flagship p{color:var(--muted); font-size:0.96rem;}
+  .stat-row{
+    display:flex;
+    gap:28px;
+    margin-top:24px;
+    flex-wrap:wrap;
+  }
+  .stat{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .stat .num{
+    font-size:1.6rem;
+    color:var(--rose);
+    display:block;
+    font-weight:500;
+  }
+  .stat .label{
+    font-size:0.75rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .tag-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:24px;
+  }
+  .tag-list span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
+  .flagship-visual{
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(135deg, rgba(62,214,181,0.06) 0 2px, transparent 2px 14px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:220px;
+    color:var(--muted);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    text-align:center;
+    padding:20px;
+  }
+
+  .project-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+    transition:border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover{border-color:var(--teal); transform:translateY(-3px);}
+  .project-card h3{font-size:1.15rem; margin-bottom:10px;}
+  .project-card p{color:var(--muted); font-size:0.9rem;}
+
+  /* SKILLS */
+  .skills{padding:80px 0; border-top:1px solid var(--line);}
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:28px;
+  }
+  .skill-group h3{
+    font-size:0.85rem;
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--rose);
+    margin-bottom:16px;
+    font-weight:500;
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill-row span{
+    font-size:0.85rem;
+    padding:7px 14px;
+    border-radius:999px;
+    background:var(--panel);
+    border:1px solid var(--line);
+  }
+
+  /* ABOUT */
+  .about{padding:80px 0; border-top:1px solid var(--line);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .about p{color:var(--muted); margin-bottom:16px;}
+
+  /* CONTACT */
+  .contact{
+    padding:96px 0;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  .contact h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    margin-bottom:20px;
+  }
+  .contact p{color:var(--muted); max-width:50ch; margin:0 auto 36px;}
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.9rem;
+  }
+  .contact-links a{
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    transition:border-color 0.2s, color 0.2s;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{
+    border-color:var(--teal);
+    color:var(--teal);
+  }
+
+  footer{
+    padding:32px 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+    color:var(--muted);
+    font-size:0.8rem;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:56px;}
+    .rig-wrap{order:-1;}
+    .steps{grid-template-columns:1fr 1fr; row-gap:28px;}
+    .step:nth-child(2)::after{display:none;}
+    .project-flagship{grid-template-columns:1fr;}
+    .project-grid{grid-template-columns:1fr;}
+    .skill-groups{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .rig-line, .rig-joint, .pulse{animation:none !important; stroke-dashoffset:0; opacity:1;}
+  }
+</style>
 </head>
-
 <body>
-The content of the document......
-</body>
 
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">fla<span>.</span>dev</div>
+      <ul class="nav-links">
+        <li><a href="#pipeline">Metodo</a></li>
+        <li><a href="#progetti">Progetti</a></li>
+        <li><a href="#competenze">Competenze</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">AI Engineer · Computer Vision · Sign Language Tech</p>
+      <h1>Traduco il movimento umano in <em>segni</em>, e i segni in movimento.</h1>
+      <p class="lead">Lavoro all'incrocio tra intelligenza artificiale, motion capture e accessibilità: sistemi che catturano la Lingua dei Segni Italiana e la restituiscono attraverso avatar digitali, per rendere la comunicazione più inclusiva.</p>
+      <div class="cta-row">
+        <a href="#progetti" class="btn btn-primary">Guarda i progetti</a>
+        <a href="#contatti" class="btn btn-ghost">Scrivimi</a>
+      </div>
+    </div>
+
+    <div class="rig-wrap">
+      <svg width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Illustrazione di un rig di motion capture che si trasforma in un segno della mano">
+        <!-- bones -->
+        <line class="rig-line" x1="160" y1="230" x2="160" y2="170" stroke="#2a3044" stroke-width="2"/>
+        <line class="rig-line" x1="160" y1="170" x2="120" y2="90"  stroke="#3ed6b5" stroke-width="2" style="animation-delay:0.2s"/>
+        <line class="rig-line" x1="160" y1="170" x2="150" y2="70"  stroke="#3ed6b5" stroke-width="2" style="animation-delay:0.3s"/>
+        <line class="rig-line" x1="160" y1="170" x2="180" y2="68"  stroke="#3ed6b5" stroke-width="2" style="animation-delay:0.4s"/>
+        <line class="rig-line" x1="160" y1="170" x2="205" y2="82"  stroke="#3ed6b5" stroke-width="2" style="animation-delay:0.5s"/>
+        <line class="rig-line" x1="160" y1="170" x2="100" y2="150" stroke="#ff6f8e" stroke-width="2" style="animation-delay:0.6s"/>
+
+        <!-- joints -->
+        <circle class="rig-joint rose pulse" cx="160" cy="230" r="7" style="animation-delay:0s"/>
+        <circle class="rig-joint teal" cx="160" cy="170" r="8" style="animation-delay:0.15s"/>
+        <circle class="rig-joint teal" cx="120" cy="90"  r="5" style="animation-delay:0.5s"/>
+        <circle class="rig-joint teal" cx="150" cy="70"  r="5" style="animation-delay:0.6s"/>
+        <circle class="rig-joint teal" cx="180" cy="68"  r="5" style="animation-delay:0.7s"/>
+        <circle class="rig-joint teal" cx="205" cy="82"  r="5" style="animation-delay:0.8s"/>
+        <circle class="rig-joint rose" cx="100" cy="150" r="5" style="animation-delay:0.9s"/>
+
+        <text class="rig-caption" x="160" y="300" text-anchor="middle">7-POINT CAPTURE RIG · 200HZ</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section class="pipeline" id="pipeline">
+    <div class="wrap">
+      <p class="eyebrow">Come lavoro</p>
+      <h2>Dal dato grezzo al gesto naturale</h2>
+      <p class="sub">Ogni progetto segue una catena precisa: catturare il movimento reale, interpretarlo con l'AI, e restituirlo attraverso un corpo digitale credibile.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="tag">01 · INPUT</span>
+          <h3>Cattura</h3>
+          <p>Motion capture su corpo, mani e volto con sensori IMU e face tracking, per dati di movimento ad alta fedeltà.</p>
+        </div>
+        <div class="step">
+          <span class="tag">02 · ELABORAZIONE</span>
+          <h3>Interpretazione AI</h3>
+          <p>Pipeline linguistiche basate su LLM e retrieval per capire significato e contesto, non solo parole.</p>
+        </div>
+        <div class="step">
+          <span class="tag">03 · MAPPATURA</span>
+          <h3>Corrispondenza</h3>
+          <p>Il significato viene tradotto in sequenze di segni corrette, coerenti con la grammatica della LIS.</p>
+        </div>
+        <div class="step">
+          <span class="tag">04 · OUTPUT</span>
+          <h3>Corpo digitale</h3>
+          <p>Un avatar 3D in tempo reale restituisce il movimento in modo naturale, leggibile ed espressivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="progetti">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Progetti</p>
+        <h2>Cose che ho costruito</h2>
+      </div>
+
+      <div class="project-flagship">
+        <div>
+          <h3>Text2LIS</h3>
+          <p>Sistema di traduzione da italiano scritto a Lingua dei Segni Italiana (LIS), tramite un avatar MetaHuman animato in tempo reale in Unreal Engine 5. Progetto di tesi magistrale, sviluppato durante un percorso in Concept Reply.</p>
+          <p>Il sistema combina un'interpretazione linguistica basata su AI con un vocabolario di segni catturato tramite motion capture professionale (corpo, mani e volto), per generare traduzioni comprensibili e naturali.</p>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="num">88%</span>
+              <span class="label">Accuratezza validazione</span>
+            </div>
+            <div class="stat">
+              <span class="num">19</span>
+              <span class="label">Partecipanti al test</span>
+            </div>
+            <div class="stat">
+              <span class="num">~430</span>
+              <span class="label">Segni nel vocabolario</span>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span>Unreal Engine 5</span>
+            <span>MetaHuman</span>
+            <span>Motion Capture</span>
+            <span>NLP / RAG</span>
+            <span>Accessibilità</span>
+          </div>
+        </div>
+        <div class="flagship-visual">
+          [ Spazio per screenshot / GIF demo dell'avatar in azione ]
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Progetto 2</h3>
+          <p>Sostituisci con un secondo progetto: descrizione breve, stack usato, e link alla repo o alla demo.</p>
+        </div>
+        <div class="project-card">
+          <h3>Progetto 3</h3>
+          <p>Sostituisci con un terzo progetto: descrizione breve, stack usato, e link alla repo o alla demo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="competenze">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Competenze</p>
+        <h2>Strumenti che uso</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>AI &amp; NLP</h3>
+          <div class="pill-row">
+            <span>Python</span><span>LangChain</span><span>RAG</span><span>spaCy</span><span>Vector DB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Computer Vision &amp; Mocap</h3>
+          <div class="pill-row">
+            <span>Motion Capture</span><span>Face Tracking</span><span>OpenCV</span><span>Blend Shapes</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Realtà Virtuale &amp; Game Dev</h3>
+          <div class="pill-row">
+            <span>Unreal Engine 5</span><span>Blueprint</span><span>C++</span><span>MetaHuman</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Accessibilità</h3>
+          <div class="pill-row">
+            <span>LIS</span><span>Design Inclusivo</span><span>Ricerca Utente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">Chi sono</p>
+        <h2>Fla</h2>
+      </div>
+      <div>
+        <p>Ho conseguito una laurea magistrale in Immagini, Visione e Realtà Virtuale all'Università degli Studi di Torino, con una tesi incentrata sulla traduzione automatica in Lingua dei Segni Italiana attraverso avatar digitali.</p>
+        <p>Sono attivamente coinvolto nella comunità sorda e nell'accessibilità, e credo che la tecnologia più interessante sia quella che rende reale l'inclusione, non quella che resta un esperimento da laboratorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contatti">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center;">Contatti</p>
+      <h2>Parliamo del tuo prossimo progetto.</h2>
+      <p>Sono aperto a opportunità nell'AI, computer vision e tecnologie per l'accessibilità.</p>
+      <div class="contact-links">
+        <a href="mailto:tuaemail@example.com">tuaemail@example.com</a>
+        <a href="https://linkedin.com/in/tuo-profilo" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/tuo-username" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.artstation.com/tuo-profilo" target="_blank" rel="noopener">ArtStation</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Fla · Costruito con HTML, CSS e un po' di motion capture
+</footer>
+
+</body>
 </html>
