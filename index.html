@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fla — AI Engineer · Computer Vision · Sign Language Tech</title>
-<meta name="description" content="Portfolio di Fla: AI, computer vision, motion capture e traduzione automatica in Lingua dei Segni Italiana su avatar MetaHuman.">
+<title data-i18n="meta.title">Fla — AI Engineer · Computer Vision · Sign Language Tech</title>
+<meta name="description" data-i18n-attr="content" data-i18n="meta.desc" content="Portfolio di Fla: AI, computer vision, motion capture e traduzione automatica in Lingua dei Segni Italiana su avatar MetaHuman.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
     --line:#2a3044;
     --text:#edeff5;
     --muted:#8d95ac;
-    --teal:#3ed6b5;
+    --teal:#3b45f8;
     --rose:#ff6f8e;
     --radius:14px;
   }
@@ -93,6 +93,7 @@
     align-items:center;
     justify-content:space-between;
     padding:18px 0;
+    gap:20px;
   }
   .logo{
     font-family:'Fraunces', serif;
@@ -100,6 +101,11 @@
     font-size:1.2rem;
   }
   .logo span{color:var(--teal);}
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:28px;
+  }
   .nav-links{
     display:flex;
     gap:32px;
@@ -113,6 +119,33 @@
     transition:color 0.2s;
   }
   .nav-links a:hover, .nav-links a:focus-visible{color:var(--text);}
+
+  .lang-switch{
+    display:flex;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:3px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+  }
+  .lang-switch button{
+    background:transparent;
+    border:none;
+    color:var(--muted);
+    padding:5px 12px;
+    border-radius:999px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:inherit;
+    letter-spacing:0.04em;
+    transition:background 0.2s, color 0.2s;
+  }
+  .lang-switch button.active{
+    background:var(--teal);
+    color:#0a1512;
+  }
+  .lang-switch button:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
 
   /* HERO */
   .hero{
@@ -255,6 +288,8 @@
   }
   .project-flagship h3{font-size:1.5rem; margin-bottom:12px;}
   .project-flagship p{color:var(--muted); font-size:0.96rem;}
+  .project-flagship ul{color:var(--muted); font-size:0.92rem; margin:0 0 8px; padding-left:1.2em;}
+  .project-flagship li{margin-bottom:4px;}
   .stat-row{
     display:flex;
     gap:28px;
@@ -289,6 +324,20 @@
     border-radius:999px;
     border:1px solid var(--line);
     color:var(--muted);
+  }
+  .flagship-gallery{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    align-content:start;
+  }
+  .flagship-gallery img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:10px;
+    border:1px solid var(--line);
+    object-fit:cover;
   }
   .flagship-visual{
     border-radius:10px;
@@ -419,12 +468,18 @@
   <div class="wrap">
     <nav>
       <div class="logo">fla<span>.</span>dev</div>
-      <ul class="nav-links">
-        <li><a href="#pipeline">Metodo</a></li>
-        <li><a href="#progetti">Progetti</a></li>
-        <li><a href="#competenze">Competenze</a></li>
-        <li><a href="#contatti">Contatti</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#pipeline" data-i18n="nav.metodo">Metodo</a></li>
+          <li><a href="#progetti" data-i18n="nav.progetti">Progetti</a></li>
+          <li><a href="#competenze" data-i18n="nav.competenze">Competenze</a></li>
+          <li><a href="#contatti" data-i18n="nav.contatti">Contatti</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Selettore lingua / Language selector">
+          <button type="button" data-lang-btn="it" class="active" aria-pressed="true">IT</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -435,11 +490,11 @@
   <section class="hero wrap">
     <div>
       <p class="eyebrow">AI Engineer · Computer Vision · Sign Language Tech</p>
-      <h1>Traduco il movimento umano in <em>segni</em>, e i segni in movimento.</h1>
-      <p class="lead">Lavoro all'incrocio tra intelligenza artificiale, motion capture e accessibilità: sistemi che catturano la Lingua dei Segni Italiana e la restituiscono attraverso avatar digitali, per rendere la comunicazione più inclusiva.</p>
+      <h1 data-i18n="hero.h1">Traduco il movimento umano in <em>segni</em>, e i segni in movimento.</h1>
+      <p class="lead" data-i18n="hero.lead">Lavoro all'incrocio tra intelligenza artificiale, motion capture e accessibilità: sistemi che catturano la Lingua dei Segni Italiana e la restituiscono attraverso avatar digitali, per rendere la comunicazione più inclusiva.</p>
       <div class="cta-row">
-        <a href="#progetti" class="btn btn-primary">Guarda i progetti</a>
-        <a href="#contatti" class="btn btn-ghost">Scrivimi</a>
+        <a href="#progetti" class="btn btn-primary" data-i18n="hero.cta1">Guarda i progetti</a>
+        <a href="#contatti" class="btn btn-ghost" data-i18n="hero.cta2">Scrivimi</a>
       </div>
     </div>
 
@@ -470,29 +525,29 @@
   <!-- PIPELINE -->
   <section class="pipeline" id="pipeline">
     <div class="wrap">
-      <p class="eyebrow">Come lavoro</p>
-      <h2>Dal dato grezzo al gesto naturale</h2>
-      <p class="sub">Ogni progetto segue una catena precisa: catturare il movimento reale, interpretarlo con l'AI, e restituirlo attraverso un corpo digitale credibile.</p>
+      <p class="eyebrow" data-i18n="pipeline.eyebrow">Come lavoro</p>
+      <h2 data-i18n="pipeline.h2">Dal dato grezzo al gesto naturale</h2>
+      <p class="sub" data-i18n="pipeline.sub">Ogni progetto segue una catena precisa: catturare il movimento reale, interpretarlo con l'AI, e restituirlo attraverso un corpo digitale credibile.</p>
       <div class="steps">
         <div class="step">
-          <span class="tag">01 · INPUT</span>
-          <h3>Cattura</h3>
-          <p>Motion capture su corpo, mani e volto con sensori IMU e face tracking, per dati di movimento ad alta fedeltà.</p>
+          <span class="tag" data-i18n="pipeline.step1.tag">01 · INPUT</span>
+          <h3 data-i18n="pipeline.step1.title">Cattura</h3>
+          <p data-i18n="pipeline.step1.p">Motion capture su corpo, mani e volto con sensori IMU e face tracking, per dati di movimento ad alta fedeltà.</p>
         </div>
         <div class="step">
-          <span class="tag">02 · ELABORAZIONE</span>
-          <h3>Interpretazione AI</h3>
-          <p>Pipeline linguistiche basate su LLM e retrieval per capire significato e contesto, non solo parole.</p>
+          <span class="tag" data-i18n="pipeline.step2.tag">02 · ELABORAZIONE</span>
+          <h3 data-i18n="pipeline.step2.title">Interpretazione AI</h3>
+          <p data-i18n="pipeline.step2.p">Pipeline linguistiche basate su LLM e retrieval per capire significato e contesto, non solo parole.</p>
         </div>
         <div class="step">
-          <span class="tag">03 · MAPPATURA</span>
-          <h3>Corrispondenza</h3>
-          <p>Il significato viene tradotto in sequenze di segni corrette, coerenti con la grammatica della LIS.</p>
+          <span class="tag" data-i18n="pipeline.step3.tag">03 · MAPPATURA</span>
+          <h3 data-i18n="pipeline.step3.title">Corrispondenza</h3>
+          <p data-i18n="pipeline.step3.p">Il significato viene tradotto in sequenze di segni corrette, coerenti con la grammatica della LIS.</p>
         </div>
         <div class="step">
-          <span class="tag">04 · OUTPUT</span>
-          <h3>Corpo digitale</h3>
-          <p>Un avatar 3D in tempo reale restituisce il movimento in modo naturale, leggibile ed espressivo.</p>
+          <span class="tag" data-i18n="pipeline.step4.tag">04 · OUTPUT</span>
+          <h3 data-i18n="pipeline.step4.title">Corpo digitale</h3>
+          <p data-i18n="pipeline.step4.p">Un avatar 3D in tempo reale restituisce il movimento in modo naturale, leggibile ed espressivo.</p>
         </div>
       </div>
     </div>
@@ -502,27 +557,27 @@
   <section class="projects" id="progetti">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Progetti</p>
-        <h2>Cose che ho costruito</h2>
+        <p class="eyebrow" data-i18n="projects.eyebrow">Progetti</p>
+        <h2 data-i18n="projects.h2">Cose che ho costruito</h2>
       </div>
 
       <div class="project-flagship">
         <div>
           <h3>Text2LIS</h3>
-          <p>Sistema di traduzione da italiano scritto a Lingua dei Segni Italiana (LIS), tramite un avatar MetaHuman animato in tempo reale in Unreal Engine 5. Progetto di tesi magistrale, sviluppato durante un percorso in Concept Reply.</p>
-          <p>Il sistema combina un'interpretazione linguistica basata su AI con un vocabolario di segni catturato tramite motion capture professionale (corpo, mani e volto), per generare traduzioni comprensibili e naturali.</p>
+          <p data-i18n="proj.text2lis.p1">Sistema di traduzione da italiano scritto a Lingua dei Segni Italiana (LIS), tramite un avatar MetaHuman animato in tempo reale in Unreal Engine 5. Progetto di tesi magistrale, sviluppato durante un percorso in Concept Reply.</p>
+          <p data-i18n="proj.text2lis.p2">Il sistema combina un'interpretazione linguistica basata su AI con un vocabolario di segni catturato tramite motion capture professionale (corpo, mani e volto), per generare traduzioni comprensibili e naturali.</p>
           <div class="stat-row">
             <div class="stat">
               <span class="num">88%</span>
-              <span class="label">Accuratezza validazione</span>
+              <span class="label" data-i18n="proj.text2lis.stat1">Accuratezza validazione</span>
             </div>
             <div class="stat">
               <span class="num">19</span>
-              <span class="label">Partecipanti al test</span>
+              <span class="label" data-i18n="proj.text2lis.stat2">Partecipanti al test</span>
             </div>
             <div class="stat">
               <span class="num">~430</span>
-              <span class="label">Segni nel vocabolario</span>
+              <span class="label" data-i18n="proj.text2lis.stat3">Segni nel vocabolario</span>
             </div>
           </div>
           <div class="tag-list">
@@ -530,22 +585,88 @@
             <span>MetaHuman</span>
             <span>Motion Capture</span>
             <span>NLP / RAG</span>
-            <span>Accessibilità</span>
+            <span data-i18n="tag.accessibilita">Accessibilità</span>
           </div>
         </div>
-        <div class="flagship-visual">
+        <div class="flagship-visual" data-i18n="proj.visual.placeholder1">
           [ Spazio per screenshot / GIF demo dell'avatar in azione ]
         </div>
       </div>
-
-      <div class="project-grid">
-        <div class="project-card">
-          <h3>Lamborghini Huracán — Modellazione &amp; Rigging</h3>
-          <p>Modello 3D della Lamborghini Huracán costruito da zero in Autodesk Maya, con rigging funzionale di porte, cofano, specchietti e ruote per animazioni realistiche dei componenti mobili.</p>
+      <div class="project-flagship">
+        <div>
+          <h3 data-i18n="proj.huracan.h3">Lamborghini Huracán — Modellazione 3D</h3>
+          <p data-i18n="proj.huracan.p1">Modello 3D della Lamborghini Huracán costruito interamente da zero in Autodesk Maya, con rigging funzionale dei componenti mobili (porte, cofano, specchietti, ruote) per animazioni realistiche.</p>
+          <p><strong data-i18n="proj.huracan.activities">Attività svolte:</strong></p>
+          <ul>
+          <li data-i18n="proj.huracan.li1">Modellazione poligonale ad alta precisione di carrozzeria e interni</li>
+          <li data-i18n="proj.huracan.li2">Texturing realistico dei materiali (vernice, vetri, gomme, metalli)</li>
+          <li data-i18n="proj.huracan.li3">Rigging dei componenti mobili per animazioni interattive</li>
+          <li data-i18n="proj.huracan.li4">Setup di luci e ambiente scena</li>
+          <li data-i18n="proj.huracan.li5">Rendering fotorealistico (illuminazione globale, riflessioni, ombre morbide)</li>
+          <li data-i18n="proj.huracan.li6">Esportazione e presentazione tramite immagini/video ad alta risoluzione</li>
+          </ul>
+          <div class="stat-row">
+            <div class="stat">
+            <span class="num">4</span>
+            <span class="label" data-i18n="proj.huracan.stat1">Componenti riggati</span>
+            </div>
+            <div class="stat">
+            <span class="num">~15K</span>
+            <span class="label" data-i18n="proj.huracan.stat2">Poligoni carrozzeria</span>
+            </div>
+            <div class="stat">
+            <span class="num">4K</span>
+            <span class="label" data-i18n="proj.huracan.stat3">Risoluzione render</span>
+            </div>
+            </div>
+            <div class="tag-list">
+            <span>Autodesk Maya</span>
+            <span>Rendering</span>
+            <span>Rigging</span>
+            </div>
         </div>
-        <div class="project-card">
-          <h3>Esperienza Immersiva per Ipovedenti</h3>
-          <p>Esperienza sensoriale in VR sviluppata con Unity 3D, che simula diverse tipologie di ipovisione per far comprendere in prima persona come vede una persona ipovedente.</p>
+        <div class="flagship-visual" data-i18n="proj.visual.placeholder2">
+          [ Spazio per screenshot / GIF demo dell'avatar in azione ]
+        </div>
+      </div>
+      <div class="project-flagship">
+        <div>
+          <h3 data-i18n="proj.ipo.h3">Simulazione di Patologie Visive e Uditive in VR</h3>
+          <p data-i18n="proj.ipo.p1">Esperienza interattiva sviluppata in Unity3D e ambientata in un coffee shop, pensata per un visore VR: l'utente esplora liberamente l'ambiente cercando di raggiungere un punto specifico, mentre diverse patologie visive vengono simulate in tempo reale per sensibilizzare le persone normodotate sulle difficoltà quotidiane di chi è ipovedente o sordocieco.</p>
+          <p><strong data-i18n="proj.ipo.activities">Attività svolte:</strong></p>
+          <ul>
+          <li data-i18n="proj.ipo.li1">Ambiente virtuale navigabile in prima persona, con sistema di collisioni via script C# e conteggio in tempo reale degli urti con gli oggetti dell'ambiente</li>
+          <li data-i18n="proj.ipo.li2">Sistema di timer e checkpoint (trigger collider) per misurare il tempo impiegato a raggiungere l'obiettivo, così da confrontare le prestazioni tra le diverse condizioni visive</li>
+          <li data-i18n="proj.ipo.li3">Simulazione di 4 patologie visive: cataratta (Motion Blur + Depth of Field), retinite pigmentosa (Vignette / tunnel vision), degenerazione maculare e retinopatia diabetica (shader personalizzati via Full Screen Pass su URP)</li>
+          <li data-i18n="proj.ipo.li4">Interfaccia utente con toggle audio/luci, menu di selezione della patologia in tempo reale e contatore collisioni</li>
+          <li data-i18n="proj.ipo.li5">Effetti audio ambientali (conversazioni confuse, rumore di sottofondo) per aumentare l'immersività sensoriale dell'esperienza</li>
+          </ul>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="num">4</span>
+              <span class="label" data-i18n="proj.ipo.stat1">Patologie visive simulate</span>
+            </div>
+            <div class="stat">
+              <span class="num">2</span>
+              <span class="label" data-i18n="proj.ipo.stat2">Tecniche di rendering</span>
+            </div>
+            <div class="stat">
+              <span class="num" data-i18n="proj.ipo.stat3val">Real-time</span>
+              <span class="label" data-i18n="proj.ipo.stat3">Timer e collisioni</span>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span>Unity 3D</span>
+            <span>C#</span>
+            <span data-i18n="tag.shaderurp">Shader (URP)</span>
+            <span data-i18n="tag.postprocessing">Post-Processing</span>
+            <span>VR</span>
+          </div>
+        </div>
+        <div class="flagship-gallery">
+          <img src="demo1.png" alt="Screenshot 1" data-i18n-attr="alt" data-i18n="proj.ipo.img1.alt" loading="lazy">
+          <img src="demo2.png" alt="Screenshot 2" data-i18n-attr="alt" data-i18n="proj.ipo.img2.alt" loading="lazy">
+          <img src="demo3.png" alt="Screenshot 3" data-i18n-attr="alt" data-i18n="proj.ipo.img3.alt" loading="lazy">
         </div>
       </div>
     </div>
@@ -555,8 +676,8 @@
   <section class="skills" id="competenze">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Competenze</p>
-        <h2>Strumenti che uso</h2>
+        <p class="eyebrow" data-i18n="skills.eyebrow">Competenze</p>
+        <h2 data-i18n="skills.h2">Strumenti che uso</h2>
       </div>
       <div class="skill-groups">
         <div class="skill-group">
@@ -566,21 +687,21 @@
           </div>
         </div>
         <div class="skill-group">
-          <h3>Computer Vision &amp; Mocap</h3>
+          <h3 data-i18n="skills.group2">Computer Vision &amp; Mocap</h3>
           <div class="pill-row">
-            <span>Motion Capture</span><span>Face Tracking</span><span>OpenCV</span><span>Blend Shapes</span>
+            <span data-i18n="skills.mocap">Motion Capture</span><span data-i18n="skills.facetracking">Face Tracking</span><span>OpenCV</span><span>Blend Shapes</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>Realtà Virtuale &amp; Game Dev</h3>
+          <h3 data-i18n="skills.group3">Realtà Virtuale &amp; Game Dev</h3>
           <div class="pill-row">
             <span>Unreal Engine 5</span><span>Blueprint</span><span>C++</span><span>MetaHuman</span><span>Unity 3D</span><span>Autodesk Maya</span><span>Rigging</span>
           </div>
         </div>
         <div class="skill-group">
-          <h3>Accessibilità</h3>
+          <h3 data-i18n="tag.accessibilita">Accessibilità</h3>
           <div class="pill-row">
-            <span>LIS</span><span>Design Inclusivo</span><span>Ricerca Utente</span>
+            <span data-i18n="skills.lis">LIS</span><span data-i18n="skills.design">Design Inclusivo</span><span data-i18n="skills.research">Ricerca Utente</span>
           </div>
         </div>
       </div>
@@ -591,12 +712,12 @@
   <section class="about">
     <div class="wrap about-grid">
       <div>
-        <p class="eyebrow">Chi sono</p>
-        <h2>Fla</h2>
+        <p class="eyebrow" data-i18n="about.eyebrow">Chi sono</p>
+        <h2>Flavio Dumitru Roman</h2>
       </div>
       <div>
-        <p>Ho conseguito una laurea magistrale in Immagini, Visione e Realtà Virtuale all'Università degli Studi di Torino, con una tesi incentrata sulla traduzione automatica in Lingua dei Segni Italiana attraverso avatar digitali.</p>
-        <p>Sono attivamente coinvolto nella comunità sorda e nell'accessibilità, e credo che la tecnologia più interessante sia quella che rende reale l'inclusione, non quella che resta un esperimento da laboratorio.</p>
+        <p data-i18n="about.p1">Ho conseguito una laurea magistrale in Immagini, Visione e Realtà Virtuale all'Università degli Studi di Torino, con una tesi incentrata sulla traduzione automatica in Lingua dei Segni Italiana attraverso avatar digitali.</p>
+        <p data-i18n="about.p2">Sono attivamente coinvolto nella comunità sorda e nell'accessibilità, e credo che la tecnologia più interessante sia quella che rende reale l'inclusione, non quella che resta un esperimento da laboratorio.</p>
       </div>
     </div>
   </section>
@@ -604,9 +725,9 @@
   <!-- CONTACT -->
   <section class="contact" id="contatti">
     <div class="wrap">
-      <p class="eyebrow" style="justify-content:center;">Contatti</p>
-      <h2>Parliamo del tuo prossimo progetto.</h2>
-      <p>Sono aperto a opportunità nell'AI, computer vision e tecnologie per l'accessibilità.</p>
+      <p class="eyebrow" style="justify-content:center;" data-i18n="contact.eyebrow">Contatti</p>
+      <h2 data-i18n="contact.h2">Parliamo del tuo prossimo progetto.</h2>
+      <p data-i18n="contact.p">Sono aperto a opportunità nell'AI, computer vision e tecnologie per l'accessibilità.</p>
       <div class="contact-links">
         <a href="mailto:flaviodumitruroman@gmail.com">flaviodumitruroman@gmail.com</a>
         <a href="https://www.linkedin.com/in/flavio-dumitru-roman/" target="_blank" rel="noopener">LinkedIn</a>
@@ -618,9 +739,223 @@
 
 </main>
 
-<footer>
+<footer data-i18n="footer.text">
   © 2026 Fla · Costruito con HTML, CSS e un po' di motion capture
 </footer>
+
+<script>
+(function(){
+  var translations = {
+    it: {
+      "meta.title": "Fla — AI Engineer · Computer Vision · Sign Language Tech",
+      "meta.desc": "Portfolio di Fla: AI, computer vision, motion capture e traduzione automatica in Lingua dei Segni Italiana su avatar MetaHuman.",
+      "nav.metodo": "Metodo",
+      "nav.progetti": "Progetti",
+      "nav.competenze": "Competenze",
+      "nav.contatti": "Contatti",
+      "hero.h1": "Traduco il movimento umano in <em>segni</em>, e i segni in movimento.",
+      "hero.lead": "Lavoro all'incrocio tra intelligenza artificiale, motion capture e accessibilità: sistemi che catturano la Lingua dei Segni Italiana e la restituiscono attraverso avatar digitali, per rendere la comunicazione più inclusiva.",
+      "hero.cta1": "Guarda i progetti",
+      "hero.cta2": "Scrivimi",
+      "pipeline.eyebrow": "Come lavoro",
+      "pipeline.h2": "Dal dato grezzo al gesto naturale",
+      "pipeline.sub": "Ogni progetto segue una catena precisa: catturare il movimento reale, interpretarlo con l'AI, e restituirlo attraverso un corpo digitale credibile.",
+      "pipeline.step1.tag": "01 · INPUT",
+      "pipeline.step1.title": "Cattura",
+      "pipeline.step1.p": "Motion capture su corpo, mani e volto con sensori IMU e face tracking, per dati di movimento ad alta fedeltà.",
+      "pipeline.step2.tag": "02 · ELABORAZIONE",
+      "pipeline.step2.title": "Interpretazione AI",
+      "pipeline.step2.p": "Pipeline linguistiche basate su LLM e retrieval per capire significato e contesto, non solo parole.",
+      "pipeline.step3.tag": "03 · MAPPATURA",
+      "pipeline.step3.title": "Corrispondenza",
+      "pipeline.step3.p": "Il significato viene tradotto in sequenze di segni corrette, coerenti con la grammatica della LIS.",
+      "pipeline.step4.tag": "04 · OUTPUT",
+      "pipeline.step4.title": "Corpo digitale",
+      "pipeline.step4.p": "Un avatar 3D in tempo reale restituisce il movimento in modo naturale, leggibile ed espressivo.",
+      "projects.eyebrow": "Progetti",
+      "projects.h2": "Cose che ho costruito",
+      "proj.text2lis.p1": "Sistema di traduzione da italiano scritto a Lingua dei Segni Italiana (LIS), tramite un avatar MetaHuman animato in tempo reale in Unreal Engine 5. Progetto di tesi magistrale, sviluppato durante un percorso in Concept Reply.",
+      "proj.text2lis.p2": "Il sistema combina un'interpretazione linguistica basata su AI con un vocabolario di segni catturato tramite motion capture professionale (corpo, mani e volto), per generare traduzioni comprensibili e naturali.",
+      "proj.text2lis.stat1": "Accuratezza validazione",
+      "proj.text2lis.stat2": "Partecipanti al test",
+      "proj.text2lis.stat3": "Segni nel vocabolario",
+      "tag.accessibilita": "Accessibilità",
+      "proj.visual.placeholder1": "[ Spazio per screenshot / GIF demo dell'avatar in azione ]",
+      "proj.visual.placeholder2": "[ Spazio per screenshot / GIF demo del modello in azione ]",
+      "proj.huracan.h3": "Lamborghini Huracán — Modellazione 3D",
+      "proj.huracan.p1": "Modello 3D della Lamborghini Huracán costruito interamente da zero in Autodesk Maya, con rigging funzionale dei componenti mobili (porte, cofano, specchietti, ruote) per animazioni realistiche.",
+      "proj.huracan.activities": "Attività svolte:",
+      "proj.huracan.li1": "Modellazione poligonale ad alta precisione di carrozzeria e interni",
+      "proj.huracan.li2": "Texturing realistico dei materiali (vernice, vetri, gomme, metalli)",
+      "proj.huracan.li3": "Rigging dei componenti mobili per animazioni interattive",
+      "proj.huracan.li4": "Setup di luci e ambiente scena",
+      "proj.huracan.li5": "Rendering fotorealistico (illuminazione globale, riflessioni, ombre morbide)",
+      "proj.huracan.li6": "Esportazione e presentazione tramite immagini/video ad alta risoluzione",
+      "proj.huracan.stat1": "Componenti riggati",
+      "proj.huracan.stat2": "Poligoni carrozzeria",
+      "proj.huracan.stat3": "Risoluzione render",
+      "proj.ipo.h3": "Simulazione di Patologie Visive e Uditive in VR",
+      "proj.ipo.p1": "Esperienza interattiva sviluppata in Unity3D e ambientata in un coffee shop, pensata per un visore VR: l'utente esplora liberamente l'ambiente cercando di raggiungere un punto specifico, mentre diverse patologie visive vengono simulate in tempo reale per sensibilizzare le persone normodotate sulle difficoltà quotidiane di chi è ipovedente o sordocieco.",
+      "proj.ipo.activities": "Attività svolte:",
+      "proj.ipo.li1": "Ambiente virtuale navigabile in prima persona, con sistema di collisioni via script C# e conteggio in tempo reale degli urti con gli oggetti dell'ambiente",
+      "proj.ipo.li2": "Sistema di timer e checkpoint (trigger collider) per misurare il tempo impiegato a raggiungere l'obiettivo, così da confrontare le prestazioni tra le diverse condizioni visive",
+      "proj.ipo.li3": "Simulazione di 4 patologie visive: cataratta (Motion Blur + Depth of Field), retinite pigmentosa (Vignette / tunnel vision), degenerazione maculare e retinopatia diabetica (shader personalizzati via Full Screen Pass su URP)",
+      "proj.ipo.li4": "Interfaccia utente con toggle audio/luci, menu di selezione della patologia in tempo reale e contatore collisioni",
+      "proj.ipo.li5": "Effetti audio ambientali (conversazioni confuse, rumore di sottofondo) per aumentare l'immersività sensoriale dell'esperienza",
+      "proj.ipo.stat1": "Patologie visive simulate",
+      "proj.ipo.stat2": "Tecniche di rendering",
+      "proj.ipo.stat3val": "Real-time",
+      "proj.ipo.stat3": "Timer e collisioni",
+      "tag.shaderurp": "Shader (URP)",
+      "tag.postprocessing": "Post-Processing",
+      "proj.visual.placeholder3": "[ Spazio per screenshot / GIF demo della simulazione in azione ]",
+      "proj.ipo.img1.alt": "Simulazione della cataratta con effetto Motion Blur e Depth of Field",
+      "proj.ipo.img2.alt": "Simulazione della retinite pigmentosa con effetto Vignette",
+      "proj.ipo.img3.alt": "Simulazione della retinopatia diabetica con macchie di Voronoi",
+      "skills.eyebrow": "Competenze",
+      "skills.h2": "Strumenti che uso",
+      "skills.group2": "Computer Vision & Mocap",
+      "skills.mocap": "Motion Capture",
+      "skills.facetracking": "Face Tracking",
+      "skills.group3": "Realtà Virtuale & Game Dev",
+      "skills.lis": "LIS",
+      "skills.design": "Design Inclusivo",
+      "skills.research": "Ricerca Utente",
+      "about.eyebrow": "Chi sono",
+      "about.p1": "Ho conseguito una laurea magistrale in Immagini, Visione e Realtà Virtuale all'Università degli Studi di Torino, con una tesi incentrata sulla traduzione automatica in Lingua dei Segni Italiana attraverso avatar digitali.",
+      "about.p2": "Sono attivamente coinvolto nella comunità sorda e nell'accessibilità, e credo che la tecnologia più interessante sia quella che rende reale l'inclusione, non quella che resta un esperimento da laboratorio.",
+      "contact.eyebrow": "Contatti",
+      "contact.h2": "Parliamo del tuo prossimo progetto.",
+      "contact.p": "Sono aperto a opportunità nell'AI, computer vision e tecnologie per l'accessibilità.",
+      "footer.text": "© 2026 Fla · Costruito con HTML, CSS e un po' di motion capture"
+    },
+    en: {
+      "meta.title": "Fla — AI Engineer · Computer Vision · Sign Language Tech",
+      "meta.desc": "Fla's portfolio: AI, computer vision, motion capture and automatic translation into Italian Sign Language on MetaHuman avatars.",
+      "nav.metodo": "Method",
+      "nav.progetti": "Projects",
+      "nav.competenze": "Skills",
+      "nav.contatti": "Contact",
+      "hero.h1": "I translate human movement into <em>signs</em>, and signs into movement.",
+      "hero.lead": "I work at the intersection of artificial intelligence, motion capture and accessibility: systems that capture Italian Sign Language and render it through digital avatars, to make communication more inclusive.",
+      "hero.cta1": "View projects",
+      "hero.cta2": "Get in touch",
+      "pipeline.eyebrow": "How I work",
+      "pipeline.h2": "From raw data to natural gesture",
+      "pipeline.sub": "Every project follows a precise chain: capturing real movement, interpreting it with AI, and rendering it through a believable digital body.",
+      "pipeline.step1.tag": "01 · INPUT",
+      "pipeline.step1.title": "Capture",
+      "pipeline.step1.p": "Motion capture on body, hands and face with IMU sensors and face tracking, for high-fidelity movement data.",
+      "pipeline.step2.tag": "02 · PROCESSING",
+      "pipeline.step2.title": "AI Interpretation",
+      "pipeline.step2.p": "Language pipelines based on LLMs and retrieval to understand meaning and context, not just words.",
+      "pipeline.step3.tag": "03 · MAPPING",
+      "pipeline.step3.title": "Matching",
+      "pipeline.step3.p": "Meaning is translated into correct sign sequences, consistent with LIS grammar.",
+      "pipeline.step4.tag": "04 · OUTPUT",
+      "pipeline.step4.title": "Digital body",
+      "pipeline.step4.p": "A real-time 3D avatar renders the movement in a natural, readable and expressive way.",
+      "projects.eyebrow": "Projects",
+      "projects.h2": "Things I've built",
+      "proj.text2lis.p1": "Translation system from written Italian to Italian Sign Language (LIS), through a MetaHuman avatar animated in real time in Unreal Engine 5. Master's thesis project, developed during an internship at Concept Reply.",
+      "proj.text2lis.p2": "The system combines an AI-based language interpretation with a vocabulary of signs captured through professional motion capture (body, hands and face), to generate understandable and natural translations.",
+      "proj.text2lis.stat1": "Validation accuracy",
+      "proj.text2lis.stat2": "Test participants",
+      "proj.text2lis.stat3": "Signs in vocabulary",
+      "tag.accessibilita": "Accessibility",
+      "proj.visual.placeholder1": "[ Space for screenshot / demo GIF of the avatar in action ]",
+      "proj.visual.placeholder2": "[ Space for screenshot / demo GIF of the model in action ]",
+      "proj.huracan.h3": "Lamborghini Huracán — 3D Modeling",
+      "proj.huracan.p1": "3D model of the Lamborghini Huracán built entirely from scratch in Autodesk Maya, with functional rigging of moving parts (doors, hood, mirrors, wheels) for realistic animations.",
+      "proj.huracan.activities": "Activities performed:",
+      "proj.huracan.li1": "High-precision polygonal modeling of body and interior",
+      "proj.huracan.li2": "Realistic texturing of materials (paint, glass, rubber, metal)",
+      "proj.huracan.li3": "Rigging of moving parts for interactive animations",
+      "proj.huracan.li4": "Lighting and scene environment setup",
+      "proj.huracan.li5": "Photorealistic rendering (global illumination, reflections, soft shadows)",
+      "proj.huracan.li6": "Export and presentation via high-resolution images/video",
+      "proj.huracan.stat1": "Rigged components",
+      "proj.huracan.stat2": "Body polygons",
+      "proj.huracan.stat3": "Render resolution",
+      "proj.ipo.h3": "Visual and Auditory Impairment Simulation in VR",
+      "proj.ipo.p1": "Interactive experience developed in Unity3D and set inside a coffee shop, designed for a VR headset: the user freely explores the environment trying to reach a specific point, while different visual impairments are simulated in real time to help non-disabled people understand the daily challenges faced by visually impaired and deafblind people.",
+      "proj.ipo.activities": "Activities performed:",
+      "proj.ipo.li1": "First-person navigable environment with a C#-based collision system and real-time counting of contacts with environment objects",
+      "proj.ipo.li2": "Timer and checkpoint system (trigger collider) to measure the time taken to reach the goal, allowing performance comparison across different visual conditions",
+      "proj.ipo.li3": "Simulation of 4 visual impairments: cataracts (Motion Blur + Depth of Field), retinitis pigmentosa (Vignette / tunnel vision), macular degeneration and diabetic retinopathy (custom shaders via Full Screen Pass on URP)",
+      "proj.ipo.li4": "User interface with audio/light toggles, a real-time impairment-selection menu and a collision counter",
+      "proj.ipo.li5": "Ambient audio effects (confused conversations, background noise) to increase the sensory immersion of the experience",
+      "proj.ipo.stat1": "Simulated visual conditions",
+      "proj.ipo.stat2": "Rendering techniques",
+      "proj.ipo.stat3val": "Real-time",
+      "proj.ipo.stat3": "Timer & collisions",
+      "tag.shaderurp": "Shader (URP)",
+      "tag.postprocessing": "Post-Processing",
+      "proj.visual.placeholder3": "[ Space for screenshot / demo GIF of the simulation in action ]",
+      "proj.ipo.img1.alt": "Cataract simulation with Motion Blur and Depth of Field",
+      "proj.ipo.img2.alt": "Retinitis pigmentosa simulation with Vignette effect",
+      "proj.ipo.img3.alt": "Diabetic retinopathy simulation with Voronoi patches",
+      "skills.eyebrow": "Skills",
+      "skills.h2": "Tools I use",
+      "skills.group2": "Computer Vision & Mocap",
+      "skills.mocap": "Motion Capture",
+      "skills.facetracking": "Face Tracking",
+      "skills.group3": "Virtual Reality & Game Dev",
+      "skills.lis": "LIS (Italian Sign Language)",
+      "skills.design": "Inclusive Design",
+      "skills.research": "User Research",
+      "about.eyebrow": "About me",
+      "about.p1": "I graduated with a Master's degree in Images, Vision and Virtual Reality from the University of Turin, with a thesis focused on automatic translation into Italian Sign Language through digital avatars.",
+      "about.p2": "I'm actively involved in the deaf community and in accessibility, and I believe the most interesting technology is the one that makes inclusion real, not the one that stays a lab experiment.",
+      "contact.eyebrow": "Contact",
+      "contact.h2": "Let's talk about your next project.",
+      "contact.p": "I'm open to opportunities in AI, computer vision and accessibility technologies.",
+      "footer.text": "© 2026 Fla · Built with HTML, CSS and a bit of motion capture"
+    }
+  };
+
+  var currentLang = 'it';
+
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      var value = translations[lang] && translations[lang][key];
+      if(value === undefined) return;
+
+      if(el.hasAttribute('data-i18n-attr')){
+        var attr = el.getAttribute('data-i18n-attr');
+        el.setAttribute(attr, value);
+      } else if(el.tagName === 'TITLE'){
+        el.textContent = value;
+      } else {
+        el.innerHTML = value;
+      }
+    });
+
+    document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
+      var isActive = btn.getAttribute('data-lang-btn') === lang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang-btn');
+      if(lang !== currentLang){
+        applyLang(lang);
+      }
+    });
+  });
+
+  // Lingua iniziale basata sul browser (fallback: italiano)
+  var browserLang = (navigator.language || 'it').slice(0,2).toLowerCase();
+  applyLang(browserLang === 'en' ? 'en' : 'it');
+})();
+</script>
 
 </body>
 </html>
